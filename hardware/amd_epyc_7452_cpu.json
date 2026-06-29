@@ -1,0 +1,103 @@
+{
+  "device_id": "AMD EPYC 7452 32-Core Processor",
+  "vendor": "AuthenticAMD",
+  "architecture": "x86_64",
+  "device_class": "CPU",
+  "global_memory_hierarchy": {
+    "l3_cache_total_mb": 128.0,
+    "l3_bandwidth_gbps": 0.0,
+    "main_memory_gb": 125.39,
+    "main_memory_bandwidth_gbps": 0.0
+  },
+  "compute_domains": [
+    {
+      "domain_name": "CPU_Cores",
+      "compute_units_count": 64,
+      "simd_execution_width": 32,
+      "local_memory": {
+        "registers_per_cu_kb": 0,
+        "l1_cache_hardware_kb": 1024,
+        "l1_scratchpad_software_kb": 0,
+        "l2_cache_shared_mb": 16.0
+      },
+      "compute_capabilities": {
+        "performance_profiles": {
+          "int4": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "int8": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 32
+          },
+          "int16": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 16
+          },
+          "int32": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 8
+          },
+          "fp8_e4m3": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp8_e5m2": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp16": {
+            "execution_support": false,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "bf16": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp32": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 8
+          },
+          "fp64": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 4
+          }
+        }
+      }
+    }
+  ],
+  "empirical_op_profiles": {
+    "baseline_reference_dtype": "f32",
+    "operations": {}
+  }
+}

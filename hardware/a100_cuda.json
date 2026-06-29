@@ -1,0 +1,106 @@
+{
+  "device_id": "NVIDIA A100 40GB PCIe",
+  "vendor": "NVIDIA",
+  "architecture": "SM_8.0",
+  "device_class": "GPU",
+  "global_memory_hierarchy": {
+    "l3_cache_total_mb": 0.0,
+    "l3_bandwidth_gbps": 0.0,
+    "main_memory_gb": 40.0,
+    "main_memory_bandwidth_gbps": 1935.0
+  },
+  "compute_domains": [
+    {
+      "domain_name": "CUDA_Streaming_Multiprocessors",
+      "compute_units_count": 108,
+      "simd_execution_width": 32,
+      "local_memory": {
+        "registers_per_cu_kb": 256,
+        "l1_cache_hardware_kb": 192,
+        "l1_scratchpad_software_kb": 164,
+        "l2_cache_shared_mb": 40.0
+      },
+      "compute_capabilities": {
+        "performance_profiles": {
+          "int4": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "matrix",
+            "peak_tops": 0.0,
+            "vector_width_elements": 32
+          },
+          "int8": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "matrix",
+            "peak_tops": 624.0,
+            "vector_width_elements": 32,
+            "native_matrix_shape": {"m": 16, "n": 8, "k": 32}
+          },
+          "int16": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 312.0,
+            "vector_width_elements": 32
+          },
+          "int32": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 19.5,
+            "vector_width_elements": 32
+          },
+          "fp8_e4m3": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp8_e5m2": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp16": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "matrix",
+            "peak_tops": 312.0,
+            "vector_width_elements": 32,
+            "native_matrix_shape": {"m": 16, "n": 8, "k": 16}
+          },
+          "bf16": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "matrix",
+            "peak_tops": 312.0,
+            "vector_width_elements": 32,
+            "native_matrix_shape": {"m": 16, "n": 8, "k": 16}
+          },
+          "fp32": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 19.5,
+            "vector_width_elements": 32
+          },
+          "fp64": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "matrix",
+            "peak_tops": 9.7,
+            "vector_width_elements": 32
+          }
+        }
+      }
+    }
+  ],
+  "empirical_op_profiles": {
+    "baseline_reference_dtype": "f32",
+    "operations": {}
+  }
+}

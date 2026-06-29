@@ -1,0 +1,103 @@
+{
+  "device_id": "Qualcomm Adreno (TM) 830",
+  "vendor": "Qualcomm",
+  "architecture": "Adreno",
+  "device_class": "GPU",
+  "global_memory_hierarchy": {
+    "l3_cache_total_mb": 8.0,
+    "l3_bandwidth_gbps": 0.0,
+    "main_memory_gb": 10.85,
+    "main_memory_bandwidth_gbps": 0.0
+  },
+  "compute_domains": [
+    {
+      "domain_name": "Adreno_Compute_Queues",
+      "compute_units_count": 24,
+      "simd_execution_width": 64,
+      "local_memory": {
+        "registers_per_cu_kb": 0,
+        "l1_cache_hardware_kb": 128,
+        "l1_scratchpad_software_kb": 64,
+        "l2_cache_shared_mb": 2.0
+      },
+      "compute_capabilities": {
+        "performance_profiles": {
+          "int4": {
+            "execution_support": false,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 64
+          },
+          "int8": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 64
+          },
+          "int16": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 64
+          },
+          "int32": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 64
+          },
+          "fp8_e4m3": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp8_e5m2": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp16": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 64
+          },
+          "bf16": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          },
+          "fp32": {
+            "execution_support": true,
+            "storage_support": true,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 64
+          },
+          "fp64": {
+            "execution_support": false,
+            "storage_support": false,
+            "engine_type": "vector",
+            "peak_tops": 0.0,
+            "vector_width_elements": 0
+          }
+        }
+      }
+    }
+  ],
+  "empirical_op_profiles": {
+    "baseline_reference_dtype": "f32",
+    "operations": {}
+  }
+}
