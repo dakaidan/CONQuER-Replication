@@ -51,7 +51,7 @@ cmake_install.cmake
 cmake-build-*/
 
 .venv/
-build
+*build*
 
 *.egg-info/
 dist/

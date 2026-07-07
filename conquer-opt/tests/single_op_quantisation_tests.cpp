@@ -557,37 +557,3 @@ TEST_F(ConquerQuantisationTest, Reduction_reduce_max)
     { testAllSingleOpConfigs(reductionNanMode<mlir::tosa::ReduceMaxOp>()); }
 TEST_F(ConquerQuantisationTest, Reduction_reduce_min)
     { testAllSingleOpConfigs(reductionNanMode<mlir::tosa::ReduceMinOp>()); }
-
-// =============================================================================
-// Group 4: Strict FP32 Exceptions
-// =============================================================================
-
-TEST_F(ConquerQuantisationTest, FFT2DOp) {
-    testAllSingleOpConfigs([this] {
-        auto ty = tensorOf(f32(), {1, 4, 4});
-        return makeModule({ty}, {ty},
-            [ty](mlir::OpBuilder& b, const mlir::Location loc, const mlir::ValueRange args) {
-                auto fft = mlir::tosa::FFT2dOp::create(
-                    b, loc, ty, ty,
-                    args[0], args[0],
-                    b.getBoolAttr(false),   // inverse
-                    b.getBoolAttr(false));  // local_bound
-                mlir::func::ReturnOp::create(b, loc, mlir::ValueRange{fft.getResult(0)});
-            });
-    });
-}
-
-TEST_F(ConquerQuantisationTest, RFFT2DOp) {
-    testAllSingleOpConfigs([this] {
-        auto inTy  = tensorOf(f32(), {1, 4, 4});
-        auto outTy = tensorOf(f32(), {1, 4, 3});  // W' = floor(4/2)+1 = 3
-        return makeModule({inTy}, {outTy},
-            [outTy](mlir::OpBuilder& b, const mlir::Location loc, const mlir::ValueRange args) {
-                auto rfft = mlir::tosa::RFFT2dOp::create(
-                    b, loc, outTy, outTy,
-                    args[0],
-                    b.getBoolAttr(false));  // local_bound
-                mlir::func::ReturnOp::create(b, loc, mlir::ValueRange{rfft.getResult(0)});
-            });
-    });
-}

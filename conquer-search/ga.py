@@ -126,6 +126,12 @@ class GAConfig:
     mutation_frac_end: float = 0.05
     exploration_frac_start: float = 0.20
     exploration_frac_end: float = 0.05
+    
+    latency_exploit_start: float = 0.50
+    latency_exploit_end: float = 0.75
+    accuracy_exploit_start: float = 0.50
+    accuracy_exploit_end: float = 0.75
+
     min_explore: int = 2
     selection_jitter_start: float = 0.20
     selection_jitter_end: float = 0.02
@@ -479,7 +485,7 @@ class ConquerProblem(Problem):
         lat_unc_rank = percentile_ranks(lat_unc)
         nov_rank = percentile_ranks(novelty)
 
-        exploit_frac = lerp(0.50, 0.75, progress)
+        exploit_frac = lerp(self.config.latency_exploit_start, self.config.latency_exploit_end, progress)
         n_exploit = min(len(candidates), int(round(budget * exploit_frac)))
         n_remaining = budget - n_exploit
 
@@ -532,7 +538,7 @@ class ConquerProblem(Problem):
         near_ids = [i for i, c in enumerate(candidates) if (threshold + margin) < c.pred_error <= (threshold + 2.5 * margin)]
         other_ids = [i for i in range(len(candidates)) if i not in feasible_ids and i not in near_ids]
 
-        feasible_focus = lerp(0.50, 0.75, progress)
+        feasible_focus = lerp(self.config.accuracy_exploit_start, self.config.accuracy_exploit_end, progress)
         n_feasible_budget = min(len(feasible_ids), int(round(budget * feasible_focus)))
         n_remaining = budget - n_feasible_budget
 
@@ -1592,6 +1598,11 @@ if __name__ == "__main__":
     parser.add_argument("--mutation-end", type=float, default=0.05)
     parser.add_argument("--explore-start", type=float, default=0.20)
     parser.add_argument("--explore-end", type=float, default=0.05)
+    
+    parser.add_argument("--latency-exploit-start", type=float, default=0.50)
+    parser.add_argument("--latency-exploit-end", type=float, default=0.75)
+    parser.add_argument("--accuracy-exploit-start", type=float, default=0.50)
+    parser.add_argument("--accuracy-exploit-end", type=float, default=0.75)
 
     parser.add_argument("--disable-hw-proxy", action="store_true")
     parser.add_argument("--disable-acc-proxy", action="store_true")
@@ -1630,6 +1641,10 @@ if __name__ == "__main__":
         mutation_frac_end=args.mutation_end,
         exploration_frac_start=args.explore_start,
         exploration_frac_end=args.explore_end,
+        latency_exploit_start=args.latency_exploit_start,
+        latency_exploit_end=args.latency_exploit_end,
+        accuracy_exploit_start=args.accuracy_exploit_start,
+        accuracy_exploit_end=args.accuracy_exploit_end,
         enable_hw_proxy=not args.disable_hw_proxy,
         enable_acc_proxy=not args.disable_acc_proxy,
     )

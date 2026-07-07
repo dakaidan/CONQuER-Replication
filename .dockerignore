@@ -1,0 +1,6 @@
+.git
+*build*
+.idea
+*.DS_Store
+Dockerfile
+
