@@ -28,6 +28,19 @@ echo "========================================"
 
 echo ""
 echo "[1/3] Initialising git submodules..."
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "Git repository detected."
+    git submodule update --init --recursive
+else
+    echo "Anonymous artifact detected (not a git repository)."
+
+    mkdir -p conquer-opt/third_party
+
+    if [ ! -d conquer-opt/third_party/iree/.git ]; then
+        git clone https://github.com/iree-org/iree.git conquer-opt/third_party/iree
+        git -C conquer-opt/third_party/iree checkout 51a03bcd7b8f6816e94a13b9ce756888ac4ce3b6
+    fi
+fi
 git submodule update --init --recursive
 
 echo ""
