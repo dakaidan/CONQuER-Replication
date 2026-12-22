@@ -20,7 +20,7 @@ mkdir -p $OUT_DIR
 
 echo ""
 echo "[1/5] Generating Dataset Splits (ImageNet)..."
-hf auth login --token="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"
+#hf auth login --token=""
 python3 examples/Imagenet/inputs.py \
     --base_folder $DATA_DIR \
     --num_calib 32 \
